@@ -1,0 +1,3582 @@
+[
+  {
+    "id": 5,
+    "name": "Cup WC của 7 lạc đà",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "teams": 16,
+    "image": "default.png",
+    "bracketData": {
+      "teams": [
+        [
+          "Đội 1",
+          "Đội 2"
+        ],
+        [
+          "Đội 3",
+          "Đội 4"
+        ],
+        [
+          "Đội 5",
+          "Đội 6"
+        ],
+        [
+          "Đội 7",
+          "Đội 8"
+        ],
+        [
+          "Đội 9",
+          "Đội 10"
+        ],
+        [
+          "Đội 11",
+          "Đội 12"
+        ],
+        [
+          "Đội 13",
+          "Đội 14"
+        ],
+        [
+          "Đội 15",
+          "Đội 16"
+        ]
+      ],
+      "results": [
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1763840066095_0_1",
+            "team1": "Đội A1",
+            "team2": "Đội A2",
+            "score1": 3,
+            "score2": 1,
+            "time": "20:00",
+            "date": "Vòng 1"
+          },
+          {
+            "id": "m_1763840066095_0_2",
+            "team1": "Đội A3",
+            "team2": "Đội A4",
+            "score1": null,
+            "score2": null,
+            "time": "21:00",
+            "date": "Vòng 1"
+          }
+        ]
+      },
+      {
+        "group": "Bảng B",
+        "matches": [
+          {
+            "id": "m_1763840066095_1_1",
+            "team1": "Đội B1",
+            "team2": "Đội B2",
+            "score1": null,
+            "score2": null,
+            "time": "20:00",
+            "date": "Vòng 1"
+          },
+          {
+            "id": "m_1763840066095_1_2",
+            "team1": "Đội B3",
+            "team2": "Đội B4",
+            "score1": null,
+            "score2": null,
+            "time": "21:00",
+            "date": "Vòng 1"
+          }
+        ]
+      },
+      {
+        "group": "Bảng C",
+        "matches": [
+          {
+            "id": "m_1763840066095_2_1",
+            "team1": "Đội C1",
+            "team2": "Đội C2",
+            "score1": null,
+            "score2": null,
+            "time": "20:00",
+            "date": "Vòng 1"
+          },
+          {
+            "id": "m_1763840066095_2_2",
+            "team1": "Đội C3",
+            "team2": "Đội C4",
+            "score1": null,
+            "score2": null,
+            "time": "21:00",
+            "date": "Vòng 1"
+          }
+        ]
+      },
+      {
+        "group": "Bảng D",
+        "matches": [
+          {
+            "id": "m_1763840066095_3_1",
+            "team1": "Đội D1",
+            "team2": "Đội D2",
+            "score1": null,
+            "score2": null,
+            "time": "20:00",
+            "date": "Vòng 1"
+          },
+          {
+            "id": "m_1763840066095_3_2",
+            "team1": "Đội D3",
+            "team2": "Đội D4",
+            "score1": null,
+            "score2": null,
+            "time": "21:00",
+            "date": "Vòng 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Cup WC của 7 lạc đà",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "fieldType": "Sân 5",
+    "teams": [
+      {
+        "id": "t1",
+        "name": "mu trong tim tôi",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764000938759-1763879673448-NhÃÂ¢n.jpg"
+          },
+          {
+            "name": "Minh",
+            "avatar": "1764001007402-1764000472409-1763882284842-Minh.jpg"
+          },
+          {
+            "name": "Đức",
+            "avatar": "1764001291402-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          },
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "name": "mc",
+        "logo": "1764001311480-1763875015542-mc.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764001466140-1763879673448-NhÃÂ¢n.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "name": "liver",
+        "logo": "1764001445300-1763875049946-liver.png",
+        "players": [
+          {
+            "name": "Khải",
+            "avatar": "1764001794831-1763882262631-KhÃ¡ÂºÂ£i.jpg"
+          },
+          {
+            "name": "Nhân",
+            "avatar": "1764082944703-1764000472409-1763882284842-Minh.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "name": "bayern",
+        "logo": "1764002293119-1763875073689-bayern.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          },
+          {
+            "name": "hào",
+            "avatar": "1764002308419-1763898039723-HÃÂ o.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "name": "Đội 5",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          }
+        ]
+      },
+      {
+        "id": "t6",
+        "name": "mc ngu",
+        "logo": "1764002465063-1763999597098-1763875015542-mc.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          },
+          {
+            "name": "Khải",
+            "avatar": "1764002500654-1763882152091-KhÃ¡ÂºÂ£i.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "name": "Đội 7",
+        "logo": "1764001866787-1763875073689-bayern.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          }
+        ]
+      },
+      {
+        "id": "t8",
+        "name": "mu ngu",
+        "logo": "1764002777812-1763874781965-bayern.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764002803747-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t9",
+        "name": "Đội 9",
+        "logo": "default.png"
+      },
+      {
+        "id": "t10",
+        "name": " hehe",
+        "logo": "1764006850708-1763879673448-NhÃÂ¢n.jpg",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764006856772-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "name": "Đội 11",
+        "logo": "1764003762930-1763875049946-liver.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          }
+        ]
+      },
+      {
+        "id": "t12",
+        "name": "Đội 12",
+        "logo": "default.png"
+      },
+      {
+        "id": "t13",
+        "name": "Đội 13",
+        "logo": "default.png"
+      },
+      {
+        "id": "t14",
+        "name": "Đội 14",
+        "logo": "default.png"
+      },
+      {
+        "id": "t15",
+        "name": "Đội 15",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default.png"
+          }
+        ]
+      },
+      {
+        "id": "t16",
+        "name": "Đội 16",
+        "logo": "default.png"
+      }
+    ],
+    "teamsCount": 16,
+    "image": "default.png",
+    "bracketData": {
+      "teams": [
+        [
+          "mc",
+          "mu ngu"
+        ],
+        [
+          "Đội 5",
+          "mu trong tim tôi"
+        ],
+        [
+          "Đội 9",
+          "Đội 16"
+        ],
+        [
+          "Đội 13",
+          "Đội 12"
+        ]
+      ],
+      "results": [
+        [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1764000834214_0_r0_0",
+            "team1": "mu trong tim tôi",
+            "team2": "bayern",
+            "score1": 1,
+            "score2": 1,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Minh",
+                "avatar": "1764001007402-1764000472409-1763882284842-Minh.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Nhân",
+                "avatar": "1764000938759-1763879673448-NhÃÂ¢n.jpg"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Đức",
+                "avatar": "1764001291402-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Nhân",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "hào",
+                "avatar": "1764002308419-1763898039723-HÃÂ o.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "2",
+                "minute": "1",
+                "player": "hào",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "4",
+                "player": "nhân",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "nhân",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "50",
+                "player": "hào",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "60",
+                "player": "nhân",
+                "type": "goal"
+              },
+              {
+                "team": "2",
+                "minute": "77",
+                "player": "hào",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_0_r0_1",
+            "team1": "mc",
+            "team2": "liver",
+            "score1": 2,
+            "score2": 1,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Nhân",
+                "avatar": "1764001466140-1763879673448-NhÃÂ¢n.jpg"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Nhân",
+                "avatar": "1764001466140-1763879673448-NhÃÂ¢n.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Khải",
+                "avatar": "1764001794831-1763882262631-KhÃ¡ÂºÂ£i.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "2",
+                "minute": "2",
+                "player": "Khải",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "nhân",
+                "type": "goal"
+              },
+              {
+                "team": "2",
+                "minute": "15",
+                "player": "khải",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "50",
+                "player": "nhân",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_0_r1_0",
+            "team1": "mu trong tim tôi",
+            "team2": "liver",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Nhân",
+                "avatar": "1764000938759-1763879673448-NhÃÂ¢n.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Khải",
+                "avatar": "1764001794831-1763882262631-KhÃ¡ÂºÂ£i.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "2",
+                "player": "Nhân",
+                "type": "goal"
+              },
+              {
+                "team": "2",
+                "minute": "50",
+                "player": "khải",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_0_r1_1",
+            "team1": "bayern",
+            "team2": "mc",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "hào",
+                "avatar": "1764002308419-1763898039723-HÃÂ o.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "20",
+                "player": "hào",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "40",
+                "player": "hào",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_0_r2_0",
+            "team1": "mu trong tim tôi",
+            "team2": "mc",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Nhân",
+                "avatar": "1764000938759-1763879673448-NhÃÂ¢n.jpg"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Minh",
+                "avatar": "1764001007402-1764000472409-1763882284842-Minh.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "minh",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "52",
+                "player": "nhân",
+                "type": "yellow"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764000834214_0_r2_1",
+            "team1": "liver",
+            "team2": "bayern",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng B",
+        "matches": [
+          {
+            "id": "m_1764000834214_1_r0_0",
+            "team1": "Đội 5",
+            "team2": "mu ngu",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_1_r0_1",
+            "team1": "mc ngu",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_1_r1_0",
+            "team1": "Đội 5",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_1_r1_1",
+            "team1": "mu ngu",
+            "team2": "mc ngu",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_1_r2_0",
+            "team1": "Đội 5",
+            "team2": "mc ngu",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764000834214_1_r2_1",
+            "team1": "Đội 7",
+            "team2": "mu ngu",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng C",
+        "matches": [
+          {
+            "id": "m_1764000834214_2_r0_0",
+            "team1": "Đội 9",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_2_r0_1",
+            "team1": " hehe",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_2_r1_0",
+            "team1": "Đội 9",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_2_r1_1",
+            "team1": "Đội 12",
+            "team2": " hehe",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_2_r2_0",
+            "team1": "Đội 9",
+            "team2": " hehe",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764000834214_2_r2_1",
+            "team1": "Đội 11",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng D",
+        "matches": [
+          {
+            "id": "m_1764000834214_3_r0_0",
+            "team1": "Đội 13",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_3_r0_1",
+            "team1": "Đội 14",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764000834214_3_r1_0",
+            "team1": "Đội 13",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_3_r1_1",
+            "team1": "Đội 16",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764000834214_3_r2_0",
+            "team1": "Đội 13",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764000834214_3_r2_1",
+            "team1": "Đội 15",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Nhân",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "fieldType": "Sân 7",
+    "teams": [
+      {
+        "id": "t1",
+        "name": "Đội 1",
+        "logo": "default.png"
+      },
+      {
+        "id": "t2",
+        "name": "Đội 2",
+        "logo": "default.png"
+      },
+      {
+        "id": "t3",
+        "name": "Đội 3",
+        "logo": "default.png"
+      },
+      {
+        "id": "t4",
+        "name": "Đội 4",
+        "logo": "default.png"
+      },
+      {
+        "id": "t5",
+        "name": "Đội 5",
+        "logo": "default.png"
+      },
+      {
+        "id": "t6",
+        "name": "Đội 6",
+        "logo": "default.png"
+      },
+      {
+        "id": "t7",
+        "name": "Đội 7",
+        "logo": "default.png"
+      },
+      {
+        "id": "t8",
+        "name": "Đội 8",
+        "logo": "default.png"
+      },
+      {
+        "id": "t9",
+        "name": "Đội 9",
+        "logo": "default.png"
+      },
+      {
+        "id": "t10",
+        "name": "Đội 10",
+        "logo": "default.png"
+      },
+      {
+        "id": "t11",
+        "name": "Đội 11",
+        "logo": "default.png"
+      },
+      {
+        "id": "t12",
+        "name": "Đội 12",
+        "logo": "default.png"
+      },
+      {
+        "id": "t13",
+        "name": "Đội 13",
+        "logo": "default.png"
+      },
+      {
+        "id": "t14",
+        "name": "Đội 14",
+        "logo": "default.png"
+      },
+      {
+        "id": "t15",
+        "name": "Đội 15",
+        "logo": "default.png"
+      },
+      {
+        "id": "t16",
+        "name": "Đội 16",
+        "logo": "default.png"
+      }
+    ],
+    "teamsCount": 16,
+    "image": "default.png",
+    "bracketData": {
+      "teams": [
+        [
+          "Đội 1",
+          "Đội 2"
+        ],
+        [
+          "Đội 3",
+          "Đội 4"
+        ],
+        [
+          "Đội 5",
+          "Đội 6"
+        ],
+        [
+          "Đội 7",
+          "Đội 8"
+        ]
+      ],
+      "results": [
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1764078776756_0_r0_0",
+            "team1": "Đội 1",
+            "team2": "Đội 4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_0_r0_1",
+            "team1": "Đội 2",
+            "team2": "Đội 3",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_0_r1_0",
+            "team1": "Đội 1",
+            "team2": "Đội 3",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_0_r1_1",
+            "team1": "Đội 4",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_0_r2_0",
+            "team1": "Đội 1",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764078776756_0_r2_1",
+            "team1": "Đội 3",
+            "team2": "Đội 4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng B",
+        "matches": [
+          {
+            "id": "m_1764078776756_1_r0_0",
+            "team1": "Đội 5",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_1_r0_1",
+            "team1": "Đội 6",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_1_r1_0",
+            "team1": "Đội 5",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_1_r1_1",
+            "team1": "Đội 8",
+            "team2": "Đội 6",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_1_r2_0",
+            "team1": "Đội 5",
+            "team2": "Đội 6",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764078776756_1_r2_1",
+            "team1": "Đội 7",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng C",
+        "matches": [
+          {
+            "id": "m_1764078776756_2_r0_0",
+            "team1": "Đội 9",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_2_r0_1",
+            "team1": "Đội 10",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_2_r1_0",
+            "team1": "Đội 9",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_2_r1_1",
+            "team1": "Đội 12",
+            "team2": "Đội 10",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_2_r2_0",
+            "team1": "Đội 9",
+            "team2": "Đội 10",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764078776756_2_r2_1",
+            "team1": "Đội 11",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng D",
+        "matches": [
+          {
+            "id": "m_1764078776756_3_r0_0",
+            "team1": "Đội 13",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_3_r0_1",
+            "team1": "Đội 14",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764078776756_3_r1_0",
+            "team1": "Đội 13",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_3_r1_1",
+            "team1": "Đội 16",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764078776756_3_r2_0",
+            "team1": "Đội 13",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764078776756_3_r2_1",
+            "team1": "Đội 15",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Nhân",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "fieldType": "Sân 5",
+    "teams": [
+      {
+        "id": "t1",
+        "name": "Đội 1",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764085965234-1763879673448-NhÃÂ¢n.jpg"
+          },
+          {
+            "name": "Đức",
+            "avatar": "1764085974455-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          },
+          {
+            "name": "Tài",
+            "avatar": "1764085984912-1763882182857-TÃÂ i.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "name": "Đội 2",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "name": "Đội 3",
+        "logo": "default.png"
+      },
+      {
+        "id": "t4",
+        "name": "mc",
+        "logo": "1764085996451-1763875015542-mc.png",
+        "players": [
+          {
+            "name": "Hào",
+            "avatar": "1764086065294-1763898039723-HÃÂ o.jpg"
+          },
+          {
+            "name": "Quang",
+            "avatar": "1764086077079-1763898055171-Quang.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "name": "Đội 5",
+        "logo": "default.png"
+      },
+      {
+        "id": "t6",
+        "name": "Đội 6",
+        "logo": "default.png"
+      },
+      {
+        "id": "t7",
+        "name": "Đội 7",
+        "logo": "default.png"
+      },
+      {
+        "id": "t8",
+        "name": "Đội 8",
+        "logo": "default.png"
+      },
+      {
+        "id": "t9",
+        "name": "Đội 9",
+        "logo": "default.png"
+      },
+      {
+        "id": "t10",
+        "name": "Đội 10",
+        "logo": "default.png"
+      },
+      {
+        "id": "t11",
+        "name": "Đội 11",
+        "logo": "default.png"
+      },
+      {
+        "id": "t12",
+        "name": "Đội 12",
+        "logo": "default.png"
+      },
+      {
+        "id": "t13",
+        "name": "Đội 13",
+        "logo": "default.png"
+      },
+      {
+        "id": "t14",
+        "name": "Đội 14",
+        "logo": "default.png"
+      },
+      {
+        "id": "t15",
+        "name": "Đội 15",
+        "logo": "default.png"
+      },
+      {
+        "id": "t16",
+        "name": "Đội 16",
+        "logo": "default.png"
+      }
+    ],
+    "teamsCount": 16,
+    "image": "default.png",
+    "bracketData": {
+      "teams": [
+        [
+          "Đội 1",
+          "Đội 8"
+        ],
+        [
+          "Đội 5",
+          "mc"
+        ],
+        [
+          "Đội 9",
+          "Đội 16"
+        ],
+        [
+          "Đội 13",
+          "Đội 12"
+        ]
+      ],
+      "results": [
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1764085943056_0_r0_0",
+            "team1": "Đội 1",
+            "team2": "mc",
+            "score1": 2,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Tài",
+                "avatar": "1764085984912-1763882182857-TÃÂ i.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Đức",
+                "avatar": "1764085974455-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Nhân",
+                "avatar": "1764085965234-1763879673448-NhÃÂ¢n.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Quang",
+                "avatar": "1764086077079-1763898055171-Quang.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Hào",
+                "avatar": "1764086065294-1763898039723-HÃÂ o.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "Nhân",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943056_0_r0_1",
+            "team1": "Đội 2",
+            "team2": "Đội 3",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943056_0_r1_0",
+            "team1": "Đội 1",
+            "team2": "Đội 3",
+            "score1": 1,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Nhân",
+                "avatar": "1764085965234-1763879673448-NhÃÂ¢n.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Đức",
+                "avatar": "1764085974455-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Tài",
+                "avatar": "1764085984912-1763882182857-TÃÂ i.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "20",
+                "player": "Tài",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943056_0_r1_1",
+            "team1": "mc",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943056_0_r2_0",
+            "team1": "Đội 1",
+            "team2": "Đội 2",
+            "score1": 1,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Tài",
+                "avatar": "1764085984912-1763882182857-TÃÂ i.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "Tài",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764085943056_0_r2_1",
+            "team1": "Đội 3",
+            "team2": "mc",
+            "score1": 0,
+            "score2": 1,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Hào",
+                "avatar": "1764086065294-1763898039723-HÃÂ o.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "2",
+                "minute": "20",
+                "player": "Hào",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng B",
+        "matches": [
+          {
+            "id": "m_1764085943057_1_r0_0",
+            "team1": "Đội 5",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_1_r0_1",
+            "team1": "Đội 6",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_1_r1_0",
+            "team1": "Đội 5",
+            "team2": "Đội 7",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_1_r1_1",
+            "team1": "Đội 8",
+            "team2": "Đội 6",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_1_r2_0",
+            "team1": "Đội 5",
+            "team2": "Đội 6",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764085943057_1_r2_1",
+            "team1": "Đội 7",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng C",
+        "matches": [
+          {
+            "id": "m_1764085943057_2_r0_0",
+            "team1": "Đội 9",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_2_r0_1",
+            "team1": "Đội 10",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_2_r1_0",
+            "team1": "Đội 9",
+            "team2": "Đội 11",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_2_r1_1",
+            "team1": "Đội 12",
+            "team2": "Đội 10",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_2_r2_0",
+            "team1": "Đội 9",
+            "team2": "Đội 10",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764085943057_2_r2_1",
+            "team1": "Đội 11",
+            "team2": "Đội 12",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng D",
+        "matches": [
+          {
+            "id": "m_1764085943057_3_r0_0",
+            "team1": "Đội 13",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_3_r0_1",
+            "team1": "Đội 14",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764085943057_3_r1_0",
+            "team1": "Đội 13",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_3_r1_1",
+            "team1": "Đội 16",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764085943057_3_r2_0",
+            "team1": "Đội 13",
+            "team2": "Đội 14",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764085943057_3_r2_1",
+            "team1": "Đội 15",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Nhân",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "fieldType": "Sân 7",
+    "teams": [
+      {
+        "id": "t1",
+        "name": "Đội 1",
+        "logo": "default.png"
+      },
+      {
+        "id": "t2",
+        "name": "Đội 2",
+        "logo": "default.png"
+      },
+      {
+        "id": "t3",
+        "name": "Đội 3",
+        "logo": "default.png"
+      },
+      {
+        "id": "t4",
+        "name": "Đội 4",
+        "logo": "default.png"
+      }
+    ],
+    "teamsCount": 4,
+    "image": "default.png",
+    "bracketData": {
+      "teams": [
+        [
+          "Đội 1",
+          "Đội 2"
+        ]
+      ],
+      "results": [
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1764091321511_0_r0_0",
+            "team1": "Đội 1",
+            "team2": "Đội 4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764091321511_0_r0_1",
+            "team1": "Đội 2",
+            "team2": "Đội 3",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764091321511_0_r1_0",
+            "team1": "Đội 1",
+            "team2": "Đội 3",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764091321511_0_r1_1",
+            "team1": "Đội 4",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764091321511_0_r2_0",
+            "team1": "Đội 1",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764091321511_0_r2_1",
+            "team1": "Đội 3",
+            "team2": "Đội 4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Cup WC của 7 lạc đà",
+    "organizer": "Nguyễn Nhật Hào",
+    "mode": "Chia bảng đấu",
+    "fieldType": "Sân 5",
+    "teams": [
+      {
+        "id": "t1",
+        "name": "mu",
+        "logo": "1764136315189-1763837864437-default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1764136354376-1763879673448-NhÃÂ¢n.jpg"
+          },
+          {
+            "name": "Đức",
+            "avatar": "1764136361771-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "name": "Đội 2",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Khải",
+            "avatar": "1764136372843-1763882262631-KhÃ¡ÂºÂ£i.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "name": "11111",
+        "logo": "1765003113632-1763875073689-bayern.png"
+      },
+      {
+        "id": "t4",
+        "name": "Đội 4",
+        "logo": "default.png"
+      },
+      {
+        "id": "t5",
+        "name": "Đội 5",
+        "logo": "default.png"
+      },
+      {
+        "id": "t6",
+        "name": "1",
+        "logo": "1765002471851-1763898863845-mc.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1765002504593-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "name": "4",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          },
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t8",
+        "name": "Đội 8",
+        "logo": "default.png"
+      },
+      {
+        "id": "t9",
+        "name": "aaă",
+        "logo": "1765002900995-1763875049946-liver.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t10",
+        "name": "hhhh",
+        "logo": "1765002736873-1763875049946-liver.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t11",
+        "name": "1",
+        "logo": "1765002278412-1763874804856-liver.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t12",
+        "name": "a",
+        "logo": "default.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "default1.png"
+          }
+        ]
+      },
+      {
+        "id": "t13",
+        "name": "Đội 13",
+        "logo": "default.png"
+      },
+      {
+        "id": "t14",
+        "name": "cccc",
+        "logo": "1765003716380-1763875073689-bayern.png",
+        "players": [
+          {
+            "name": "Nhân",
+            "avatar": "1765003725550-1763879673448-NhÃÂ¢n.jpg"
+          }
+        ]
+      },
+      {
+        "id": "t15",
+        "name": "Đội 15",
+        "logo": "default.png"
+      },
+      {
+        "id": "t16",
+        "name": "Đội 16",
+        "logo": "default.png"
+      }
+    ],
+    "teamsCount": 16,
+    "image": "1764136285103-1763879037602-bayern.png",
+    "bracketData": {
+      "teams": [
+        [
+          "mu",
+          "Đội 8"
+        ],
+        [
+          "Đội 5",
+          "11111"
+        ],
+        [
+          "aaă",
+          "Đội 16"
+        ],
+        [
+          "Đội 13",
+          "a"
+        ]
+      ],
+      "results": [
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "fixtures": [
+      {
+        "group": "Bảng A",
+        "matches": [
+          {
+            "id": "m_1764136295913_0_r0_0",
+            "team1": "mu",
+            "team2": "Đội 4",
+            "score1": 3,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Đức",
+                "avatar": "1764136361771-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Nhân",
+                "avatar": "1764136354376-1763879673448-NhÃÂ¢n.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "Nhân",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "30",
+                "player": "Nhân",
+                "type": "goal"
+              },
+              {
+                "team": "1",
+                "minute": "50",
+                "player": "Nhân",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_0_r0_1",
+            "team1": "Đội 2",
+            "team2": "11111",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_0_r1_0",
+            "team1": "mu",
+            "team2": "11111",
+            "score1": 1,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Đức",
+                "avatar": "1764136361771-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Nhân",
+                "avatar": "1764136354376-1763879673448-NhÃÂ¢n.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "Nhân",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_0_r1_1",
+            "team1": "Đội 4",
+            "team2": "Đội 2",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_0_r2_0",
+            "team1": "mu",
+            "team2": "Đội 2",
+            "score1": 1,
+            "score2": 0,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Đức",
+                "avatar": "1764136361771-1763880564170-ÃÂÃ¡Â»Â©c.jpg"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Nhân",
+                "avatar": "1764136354376-1763879673448-NhÃÂ¢n.jpg"
+              }
+            ],
+            "lineup2": [
+              {
+                "top": "90%",
+                "left": "50%",
+                "role": "GK",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "65%",
+                "left": "50%",
+                "role": "CD",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "20%",
+                "role": "LM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "45%",
+                "left": "80%",
+                "role": "RM",
+                "name": "Chọn cầu thủ",
+                "avatar": "default1.png"
+              },
+              {
+                "top": "20%",
+                "left": "50%",
+                "role": "FW",
+                "name": "Khải",
+                "avatar": "1764136372843-1763882262631-KhÃ¡ÂºÂ£i.jpg"
+              }
+            ],
+            "events": [
+              {
+                "team": "1",
+                "minute": "10",
+                "player": "Nhân",
+                "type": "goal"
+              }
+            ],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764136295913_0_r2_1",
+            "team1": "11111",
+            "team2": "Đội 4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng B",
+        "matches": [
+          {
+            "id": "m_1764136295913_1_r0_0",
+            "team1": "Đội 5",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_1_r0_1",
+            "team1": "1",
+            "team2": "4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_1_r1_0",
+            "team1": "Đội 5",
+            "team2": "4",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_1_r1_1",
+            "team1": "Đội 8",
+            "team2": "1",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_1_r2_0",
+            "team1": "Đội 5",
+            "team2": "1",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764136295913_1_r2_1",
+            "team1": "4",
+            "team2": "Đội 8",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng C",
+        "matches": [
+          {
+            "id": "m_1764136295913_2_r0_0",
+            "team1": "aaă",
+            "team2": "a",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_2_r0_1",
+            "team1": "hhhh",
+            "team2": "1",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_2_r1_0",
+            "team1": "aaă",
+            "team2": "1",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_2_r1_1",
+            "team1": "a",
+            "team2": "hhhh",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_2_r2_0",
+            "team1": "aaă",
+            "team2": "hhhh",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764136295913_2_r2_1",
+            "team1": "1",
+            "team2": "a",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      },
+      {
+        "group": "Bảng D",
+        "matches": [
+          {
+            "id": "m_1764136295913_3_r0_0",
+            "team1": "Đội 13",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_3_r0_1",
+            "team1": "cccc",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 1"
+          },
+          {
+            "id": "m_1764136295913_3_r1_0",
+            "team1": "Đội 13",
+            "team2": "Đội 15",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_3_r1_1",
+            "team1": "Đội 16",
+            "team2": "cccc",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 2"
+          },
+          {
+            "id": "m_1764136295913_3_r2_0",
+            "team1": "Đội 13",
+            "team2": "cccc",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          },
+          {
+            "id": "m_1764136295913_3_r2_1",
+            "team1": "Đội 15",
+            "team2": "Đội 16",
+            "score1": null,
+            "score2": null,
+            "scorers1": "",
+            "scorers2": "",
+            "lineup1": [],
+            "lineup2": [],
+            "events": [],
+            "time": "20:00",
+            "date": "Lượt 3"
+          }
+        ]
+      }
+    ]
+  }
+]

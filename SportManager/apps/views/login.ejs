@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Đăng Nhập Hệ Thống</h4>
+            </div>
+            <div class="card-body p-4">
+                <% if (typeof error !== 'undefined') { %>
+                    <div class="alert alert-danger"><%= error %></div>
+                <% } %>
+                
+                <form action="/login" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Tài khoản</label>
+                        <input type="text" name="username" class="form-control" placeholder="admin" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input type="password" name="password" class="form-control" placeholder="123456" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted small">
+                Tài khoản demo: <b>admin</b> / <b>123456</b>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

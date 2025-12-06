@@ -1,0 +1,42 @@
+</div> <footer class="text-center mt-5 py-4 text-muted border-top">
+        <p>&copy; 2025 SportManager Project. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // Hàm chụp ảnh phần tử bất kỳ theo ID và tải về
+        function exportImage(elementId, fileName) {
+            const element = document.getElementById(elementId);
+            if (!element) { alert("Không tìm thấy nội dung để chụp!"); return; }
+
+            // Hiệu ứng nút bấm đang tải
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Đang xử lý...';
+            btn.disabled = true;
+
+            html2canvas(element, { 
+                scale: 2, // Tăng độ nét (2x)
+                backgroundColor: "#ffffff", // Đảm bảo nền trắng (hoặc theo theme)
+                useCORS: true // Cho phép chụp ảnh từ nguồn khác nếu có
+            }).then(canvas => {
+                // Tạo link tải về
+                const link = document.createElement('a');
+                link.download = fileName + '_' + Date.now() + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                // Trả lại nút bấm
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }).catch(err => {
+                console.error(err);
+                alert("Lỗi khi xuất ảnh!");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

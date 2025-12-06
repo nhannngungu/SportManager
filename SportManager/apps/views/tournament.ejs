@@ -1,0 +1,748 @@
+<%- include('partials/header') %>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-bracket/0.11.1/jquery.bracket.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-bracket/0.11.1/jquery.bracket.min.css" />
+
+<style>
+    .soccer-field { width: 100%; height: 600px; background-color: #4CAF50; background-image: linear-gradient(rgba(255,255,255,0.2) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.2) 2px, transparent 2px); background-size: 100px 100px; position: relative; border: 4px solid white; border-radius: 8px; overflow: hidden; margin-bottom: 10px; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); user-select: none; }
+    .center-circle { position: absolute; width: 120px; height: 120px; border: 3px solid rgba(255,255,255,0.6); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .half-line { position: absolute; width: 100%; height: 3px; background: rgba(255,255,255,0.6); top: 50%; left: 0; }
+    .player-node { position: absolute; width: 100px; height: 130px; transform: translate(-50%, -50%); text-align: center; cursor: pointer; transition: transform 0.2s; z-index: 5; }
+    .player-node:hover { transform: translate(-50%, -50%) scale(1.15); z-index: 100; }
+    .player-avatar { width: 90px; height: 90px; border-radius: 50%; border: 3px solid white; background-color: #333; object-fit: cover; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+    .player-name { background: rgba(0, 0, 0, 0.85); color: #fff; font-size: 13px; font-weight: bold; padding: 4px 8px; border-radius: 12px; margin-top: -10px; position: relative; display: inline-block; min-width: 80px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .player-node:hover::after { content: "✎"; position: absolute; top: 0; right: 0; background: #ffc107; color: black; width: 24px; height: 24px; border-radius: 50%; font-size: 14px; line-height: 24px; border: 2px solid white; }
+    .event-badge { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: white; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.3); z-index: 10; }
+    .badge-goal { top: 0; left: 0; background: #fff; } .badge-card { top: 0; right: 0; } .badge-assist { bottom: 35px; right: 0; background: #e0f7fa; font-size: 12px;}
+    .admin-only { transition: all 0.3s; }
+    .player-list-item { cursor: pointer; transition: background 0.2s; display: flex; align-items: center; padding: 10px; }
+    .player-list-item:hover { background-color: #f0f0f0; }
+    .player-list-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #ddd; margin-right: 15px; }
+    
+    /* Style Bracket */
+    div.jQBracket .team { background-color: #fff; border: 1px solid #e0e0e0; border-radius: 4px; color: #333; font-weight: 600; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: all 0.2s; }
+    div.jQBracket .team:hover { background-color: #f8f9fa; border-color: #0d6efd; transform: scale(1.02); z-index: 5; }
+    div.jQBracket .score { background-color: #f1f1f1; color: #333; font-weight: bold; border-left: 1px solid #ddd; }
+    div.jQBracket .team.win { background-color: #e3f2fd; border-color: #0d6efd; color: #0d6efd; }
+    div.jQBracket .team.win .score { background-color: #0d6efd; color: white; }
+    div.jQBracket .team.lose { background-color: #f9f9f9; color: #999; }
+    #bracket-container { background: #f8f9fa; padding: 40px; border-radius: 10px; border: 1px solid #dee2e6; overflow: auto; }
+    
+    /* Bench (Dự bị) */
+    .bench-container { background: #f8f9fa; border: 1px dashed #ccc; border-radius: 8px; padding: 10px; min-height: 100px; max-height: 400px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 10px; align-content: flex-start; }
+    .bench-player { background: white; border: 1px solid #ddd; border-radius: 20px; padding: 5px 10px; display: flex; align-items: center; cursor: grab; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .bench-player:hover { box-shadow: 0 4px 8px rgba(0,0,0,0.1); transform: translateY(-2px); border-color: #3182ce; }
+    .bench-player:active { cursor: grabbing; }
+    .bench-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; margin-right: 8px; border: 1px solid #eee; }
+    .bench-name { font-weight: 600; font-size: 13px; color: #333; }
+</style>
+
+<% if(tour) { %>
+    <div class="mb-3"><a href="/" class="btn btn-secondary">&larr; Quay lại danh sách</a></div>
+
+    <div class="mb-4 shadow-sm rounded-3 overflow-hidden position-relative" style="height: 300px; background-color: #333;">
+        <img src="/images/<%= tour.image || 'default.png' %>" alt="<%= tour.name %>" class="w-100 h-100" style="object-fit: cover; opacity: 0.8;">
+        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+            <div class="d-flex align-items-center mb-2">
+                <span class="badge bg-success me-2"><%= tour.fieldType || 'Sân 7' %></span>
+                <span class="badge bg-warning text-dark"><%= tour.mode %></span>
+            </div>
+            <h1 class="text-white display-6 fw-bold mb-0"><%= tour.name %></h1>
+            <p class="text-white-50 mb-0"><i class="bi bi-trophy-fill"></i> BTC: <%= tour.organizer %></p>
+        </div>
+    </div>
+
+    <div class="p-2 mb-4 bg-white rounded-3 shadow-sm d-flex justify-content-between align-items-center sticky-top flex-wrap" style="z-index: 100; top: 10px;">
+        <div class="d-flex align-items-center"><span class="badge bg-info text-dark"><%= tour.teamsCount %> Đội Tranh Tài</span></div>
+        <ul class="nav nav-pills" id="tourTabs" role="tablist">
+            <% if (tour.fixtures && tour.fixtures.length > 0) { %>
+                <li class="nav-item"><button class="nav-link active fw-bold" id="fixtures-tab" data-bs-toggle="pill" data-bs-target="#pills-fixtures"><i class="bi bi-calendar3"></i> Lịch Đấu</button></li>
+                <li class="nav-item ms-1"><button class="nav-link fw-bold" id="standings-tab" data-bs-toggle="pill" data-bs-target="#pills-standings"><i class="bi bi-table"></i> BXH</button></li>
+                <li class="nav-item ms-1"><button class="nav-link fw-bold" id="stats-tab" data-bs-toggle="pill" data-bs-target="#pills-stats"><i class="bi bi-bar-chart-fill"></i> Thống Kê</button></li>
+                <li class="nav-item ms-1"><button class="nav-link fw-bold" id="charts-tab" data-bs-toggle="pill" data-bs-target="#pills-charts"><i class="bi bi-pie-chart-fill"></i> Biểu Đồ</button></li>
+            <% } %>
+            <% if (tour.bracketData) { %>
+                <li class="nav-item ms-1"><button class="nav-link fw-bold <%= (!tour.fixtures) ? 'active' : '' %>" id="bracket-tab" data-bs-toggle="pill" data-bs-target="#pills-bracket"><i class="bi bi-diagram-3"></i> Bracket</button></li>
+            <% } %>
+            <% if (tour.teams && tour.teams.length > 0) { %>
+                <li class="nav-item ms-1"><button class="nav-link fw-bold" id="teams-tab" data-bs-toggle="pill" data-bs-target="#pills-teams"><i class="bi bi-people-fill"></i> Các Đội</button></li>
+            <% } %>
+        </ul>
+        <div>
+            <% if (user) { %>
+                <button id="toggleEdit" class="btn btn-sm btn-outline-primary me-2 fw-bold" onclick="toggleAdminMode()"><i class="bi bi-gear"></i> Admin</button>
+                <form action="/delete/<%= tour.id %>" method="POST" style="display:inline;" onsubmit="return confirm('⚠️ Xóa giải đấu này?');"><button type="submit" class="btn btn-sm btn-danger">Xóa</button></form>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="tab-content" id="pills-tabContent">
+        <% if (tour.fixtures && tour.fixtures.length > 0) { %>
+            <div class="tab-pane fade show active" id="pills-fixtures">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-header bg-primary text-white"><h5 class="mb-0 fw-bold">📅 Lịch Thi Đấu Vòng Bảng</h5></div>
+                    <div class="card-body bg-light">
+                        <% tour.fixtures.forEach(group => { %>
+                            <div class="mb-5 bg-white p-3 rounded shadow-sm border">
+                                <h5 class="fw-bold text-primary mb-3 text-uppercase border-bottom pb-2"><i class="bi bi-grid-fill"></i> <%= group.group %></h5>
+                                <div class="list-group list-group-flush">
+                                    <% let currentRound = ""; %>
+                                    <% group.matches.forEach(match => { %>
+                                        <% if (match.date !== currentRound) { currentRound = match.date; %>
+                                            <div class="d-flex align-items-center justify-content-center my-3"><span class="badge rounded-pill bg-light text-secondary border px-3 py-2 fw-bold text-uppercase shadow-sm">⚽ <%= match.date %></span></div>
+                                        <% } %>
+                                        <% 
+                                            let logo1='default.png', logo2='default.png'; 
+                                            if(tour.teams){ 
+                                                let t1=tour.teams.find(t=>t.name===match.team1); if(t1) logo1=t1.logo; 
+                                                let t2=tour.teams.find(t=>t.name===match.team2); if(t2) logo2=t2.logo; 
+                                            }
+                                            let goals1 = [], goals2 = [];
+                                            if (match.events) { 
+                                                match.events.forEach(e => { 
+                                                    if (e.type === 'goal') { 
+                                                        if (e.team == 1) goals1.push(`⚽ ${e.player} ${e.minute}'`); 
+                                                        else goals2.push(`⚽ ${e.player} ${e.minute}'`); 
+                                                    } 
+                                                }); 
+                                            }
+                                        %>
+                                        <div id="match-row-<%= match.id %>" class="list-group-item list-group-item-action border-0 rounded mb-2 match-row shadow-sm" style="cursor: pointer; background-color: #f8f9fa;" onclick="openModalById('<%= match.id %>')">
+                                            <div class="d-flex align-items-center justify-content-between position-relative">
+                                                <div class="d-flex align-items-center justify-content-end w-40" style="flex: 1;">
+                                                    <div class="text-end me-3 d-none d-md-block">
+                                                        <span class="fw-bold d-block"><%= match.team1 %></span>
+                                                        <small id="goal-list-1-<%= match.id %>" class="text-muted d-block" style="font-size: 11px;"><%- goals1.join('<br>') %></small>
+                                                    </div>
+                                                    <img src="/images/<%= logo1 %>" width="36" height="36" class="rounded-circle border bg-white">
+                                                </div>
+                                                <div class="px-2 text-center position-relative" style="min-width: 110px;">
+                                                    <% if (match.score1 !== null) { %>
+                                                        <div class="d-flex justify-content-center align-items-center">
+                                                            <span id="display-s1-<%= match.id %>" class="fs-4 fw-bold text-dark"><%= match.score1 %></span>
+                                                            <span class="mx-2 text-muted">-</span>
+                                                            <span id="display-s2-<%= match.id %>" class="fs-4 fw-bold text-dark"><%= match.score2 %></span>
+                                                        </div>
+                                                        <small class="text-success fw-bold" style="font-size: 11px;">FT</small>
+                                                    <% } else { %>
+                                                        <div class="badge bg-white text-secondary border px-3 py-2 fs-6" id="display-vs-<%= match.id %>">VS</div>
+                                                        <div id="score-container-<%= match.id %>" class="d-flex justify-content-center align-items-center d-none">
+                                                            <span id="display-s1-<%= match.id %>" class="fs-4 fw-bold text-dark"></span>
+                                                            <span class="mx-2 text-muted">-</span>
+                                                            <span id="display-s2-<%= match.id %>" class="fs-4 fw-bold text-dark"></span>
+                                                        </div>
+                                                        <small class="d-block mt-1 text-muted"><%= match.time %></small>
+                                                    <% } %>
+                                                    <div class="lineup-preview-btn position-absolute top-100 start-50 translate-middle-x mt-1" style="display: none;"><span class="badge bg-dark"><i class="bi bi-people-fill"></i> Chi tiết</span></div>
+                                                </div>
+                                                <div class="d-flex align-items-center justify-content-start w-40" style="flex: 1;">
+                                                    <img src="/images/<%= logo2 %>" width="36" height="36" class="rounded-circle border bg-white me-3">
+                                                    <div class="text-start d-none d-md-block">
+                                                        <span class="fw-bold d-block"><%= match.team2 %></span>
+                                                        <small id="goal-list-2-<%= match.id %>" class="text-muted d-block" style="font-size: 11px;"><%- goals2.join('<br>') %></small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-standings">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">📈 Bảng Xếp Hạng</h5>
+                        <% if (user) { %>
+                            <button onclick="endGroupStage()" class="btn btn-sm btn-dark admin-only d-none shadow"><i class="bi bi-lightning-fill"></i> Tạo Bracket</button>
+                        <% } %>
+                        <button onclick="exportImage('pills-standings', 'BangXepHang')" class="btn btn-sm btn-outline-dark ms-2 shadow">
+                            <i class="bi bi-camera-fill"></i> Tải Ảnh BXH
+                        </button>
+                    </div>
+                    <div class="card-body bg-white">
+                        <div class="row">
+                            <% if (typeof standings !== 'undefined' && standings.length > 0) { %>
+                                <% standings.forEach(group => { %>
+                                    <div class="col-lg-6 mb-4">
+                                        <h6 class="fw-bold text-primary ps-2 border-start border-4 border-primary mb-2"><%= group.groupName %></h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-hover table-sm table-bordered text-center align-middle mb-0" style="font-size: 14px;">
+                                                <thead class="table-light"><tr><th class="text-start w-50">CLB</th><th>Tr</th><th>T</th><th>H</th><th>B</th><th>HS</th><th>Đ</th></tr></thead>
+                                                <tbody>
+                                                    <% group.teams.forEach((team, index) => { %>
+                                                        <tr class="<%= index < 2 ? 'table-success' : '' %>">
+                                                            <td class="text-start fw-bold text-nowrap px-2"><span class="me-2 text-secondary"><%= index + 1 %></span><img src="/images/<%= team.logo %>" width="20" height="20" class="rounded-circle border me-1"><%= team.name %></td>
+                                                            <td><%= team.played %></td><td><%= team.won %></td><td><%= team.drawn %></td><td><%= team.lost %></td><td><%= team.gd > 0 ? '+'+team.gd : team.gd %></td><td class="fw-bold text-danger bg-light"><%= team.points %></td>
+                                                        </tr>
+                                                    <% }); %>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                <% }); %>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="pills-stats">
+                <div class="row">
+                    <div class="col-md-4 mb-4"><div class="card shadow-sm border-0 h-100"><div class="card-header bg-success text-white"><h6 class="mb-0 fw-bold">🥇 Vua Phá Lưới</h6></div><div class="card-body bg-white p-0"><table class="table table-hover table-striped mb-0"><thead class="table-light"><tr><th>#</th><th>Cầu thủ</th><th class="text-center">⚽</th></tr></thead><tbody><% if (stats.goals.length > 0) { %><% stats.goals.forEach((p, i) => { %><tr><td><%= i+1 %></td><td><img src="/images/<%= p.teamLogo %>" width="20" class="rounded-circle me-1"> <strong><%= p.name %></strong><br><small class="text-muted"><%= p.team %></small></td><td class="text-center fw-bold text-success"><%= p.goals %></td></tr><% }); %><% } else { %> <tr><td colspan="3" class="text-center text-muted py-3">Chưa có dữ liệu</td></tr> <% } %></tbody></table></div></div></div>
+                    <div class="col-md-4 mb-4"><div class="card shadow-sm border-0 h-100"><div class="card-header bg-primary text-white"><h6 class="mb-0 fw-bold">👟 Vua Kiến Tạo</h6></div><div class="card-body bg-white p-0"><table class="table table-hover table-striped mb-0"><thead class="table-light"><tr><th>#</th><th>Cầu thủ</th><th class="text-center">Assists</th></tr></thead><tbody><% if (stats.assists.length > 0) { %><% stats.assists.forEach((p, i) => { %><tr><td><%= i+1 %></td><td><img src="/images/<%= p.teamLogo %>" width="20" class="rounded-circle me-1"> <strong><%= p.name %></strong><br><small class="text-muted"><%= p.team %></small></td><td class="text-center fw-bold text-primary"><%= p.assists %></td></tr><% }); %><% } else { %> <tr><td colspan="3" class="text-center text-muted py-3">Chưa có dữ liệu</td></tr> <% } %></tbody></table></div></div></div>
+                    <div class="col-md-4 mb-4"><div class="card shadow-sm border-0 h-100"><div class="card-header bg-danger text-white"><h6 class="mb-0 fw-bold">🟥 Thẻ Phạt</h6></div><div class="card-body bg-white p-0"><table class="table table-hover table-striped mb-0"><thead class="table-light"><tr><th>#</th><th>Cầu thủ</th><th class="text-center">Thẻ</th></tr></thead><tbody><% if (stats.cards.length > 0) { %><% stats.cards.forEach((p, i) => { %><tr><td><%= i+1 %></td><td><img src="/images/<%= p.teamLogo %>" width="20" class="rounded-circle me-1"> <strong><%= p.name %></strong><br><small class="text-muted"><%= p.team %></small></td><td class="text-center"><% if(p.red > 0) { %><span class="badge bg-danger"><%= p.red %></span><% } %> <% if(p.yellow > 0) { %><span class="badge bg-warning text-dark"><%= p.yellow %></span><% } %></td></tr><% }); %><% } else { %> <tr><td colspan="3" class="text-center text-muted py-3">Chưa có dữ liệu</td></tr> <% } %></tbody></table></div></div></div>
+                </div>
+            </div>
+        <% } %>
+
+        <div class="tab-pane fade <%= (!tour.fixtures) ? 'show active' : '' %>" id="pills-bracket">
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-header bg-dark text-white"><h5 class="mb-0 fw-bold">🏆 Vòng Loại Trực Tiếp</h5>
+                    <button onclick="exportImage('bracket-container', 'SoDoThiDau')" class="btn btn-sm btn-outline-light ms-auto">
+                        <i class="bi bi-camera-fill"></i> Tải Ảnh
+                    </button>
+                </div>
+                <div class="card-body overflow-auto py-5 bg-white"><div id="bracket-container" class="d-flex justify-content-center"></div></div>
+            </div>
+        </div>
+
+        <% if (tour.teams && tour.teams.length > 0) { %>
+            <div class="tab-pane fade" id="pills-teams">
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-header bg-success text-white"><h5 class="mb-0 fw-bold">⚽ Danh Sách Đội Bóng</h5></div>
+                    <div class="card-body bg-light">
+                        <div class="row g-3">
+                            <% tour.teams.forEach(team => { %>
+                                <div class="col-md-3 col-6">
+                                    <div class="bg-white p-2 rounded border text-center shadow-sm h-100 position-relative">
+                                        <img id="logo-<%= team.name %>" src="/images/<%= team.logo %>" class="rounded-circle mb-2 border" width="60" height="60" style="object-fit: cover;">
+                                        <h6 id="name-<%= team.name %>" class="fw-bold text-truncate text-primary"><%= team.name %></h6>
+                                        
+                                        <small id="count-<%= team.name %>" class="text-muted d-block mb-2"><%= (team.players || []).length %> thành viên</small>
+                                        
+                                        <button id="btn-edit-<%= team.name %>" class="btn btn-sm btn-outline-primary w-100 mt-1 admin-only d-none" onclick="openEditTeamModal('<%= team.name %>', '/images/<%= team.logo %>')"><i class="bi bi-pencil"></i> Info</button>
+                                        <button id="btn-roster-<%= team.name %>" class="btn btn-sm btn-dark w-100 mt-1 admin-only d-none" onclick="openRosterModal('<%= team.id %>', '<%= team.name %>')"><i class="bi bi-people"></i> Danh sách TV</button>
+                                    </div>
+                                </div>
+                            <% }); %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        <div class="tab-pane fade" id="pills-charts">
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">📊 Phân Tích Đội Bóng</h5>
+            <select class="form-select form-select-sm w-auto" id="chartTeamSelect" onchange="updateCharts()">
+                <option value="">-- Chọn đội bóng --</option>
+                <% if(tour.teams) { tour.teams.forEach(t => { %>
+                    <option value="<%= t.name %>"><%= t.name %></option>
+                <% }); } %>
+            </select>
+        </div>
+        <div class="card-body bg-white">
+            <div class="row align-items-center">
+                <div class="col-md-5 text-center mb-4">
+                    <h6 class="text-muted mb-3">Tỷ Lệ Kết Quả</h6>
+                    <div style="max-width: 300px; margin: 0 auto;">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h6 class="text-muted mb-3">Hiệu Suất Ghi Bàn Qua Các Trận</h6>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <div class="modal fade" id="editTeamModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white"><h5 class="modal-title">Sửa đội bóng</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body text-center">
+                    <form id="editTeamForm" enctype="multipart/form-data">
+                        <input type="hidden" name="oldName" id="editTeamOldName">
+                        <div class="mb-3"><img id="editTeamPreview" src="" class="rounded-circle border shadow-sm" width="100" height="100" style="object-fit: cover;"></div>
+                        <div class="mb-3 text-start"><label class="form-label fw-bold">Tên đội</label><input type="text" class="form-control" name="newName" id="editTeamNewName" required></div>
+                        <div class="mb-3 text-start"><label class="form-label fw-bold">Logo Mới</label><input type="file" class="form-control" name="teamLogo" id="editTeamFile" accept="image/*"></div>
+                    </form>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button><button type="button" class="btn btn-success" onclick="submitEditTeamForm()">Lưu Cập Nhật</button></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="rosterModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header bg-dark text-white"><h5 class="modal-title">Thành viên: <span id="rosterTeamName" class="fw-bold"></span></h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="mb-3 p-2 bg-light rounded border"><label class="small fw-bold mb-1">Thêm cầu thủ mới:</label><div class="input-group mb-1"><input type="text" id="newPlayerName" class="form-control form-control-sm" placeholder="Tên cầu thủ..."></div><div class="input-group"><input type="file" id="newPlayerFile" class="form-control form-control-sm" accept="image/*"><button class="btn btn-success btn-sm" onclick="addPlayerToRoster()">Thêm</button></div><small class="text-muted" id="rosterLimitMsg"></small></div><ul class="list-group" id="rosterList" style="max-height: 300px; overflow-y: auto;"></ul></div><div class="modal-footer"><button type="button" class="btn btn-primary w-100" onclick="saveRosterToServer()">Lưu Danh Sách</button></div></div></div></div>
+    
+    <div class="modal fade" id="selectPlayerModal" tabindex="-1" style="z-index: 1070;"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content"><div class="modal-header bg-primary text-white py-2"><h6 class="modal-title">Chọn Cầu Thủ</h6><button type="button" class="btn-close btn-close-white btn-sm" onclick="$('#selectPlayerModal').modal('hide')"></button></div><div class="modal-body p-0"><div class="list-group list-group-flush" id="selectPlayerList"></div><div class="p-2 text-center border-top"><button class="btn btn-sm btn-outline-secondary w-100" onclick="openRosterFromSelect()">+ Quản lý danh sách</button></div></div></div></div></div>
+
+    <div class="modal fade" id="scoreModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen-sm-down modal-xl">
+          <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+              <h5 class="modal-title">Chi Tiết Trận Đấu</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-0">
+              <input type="hidden" id="modalMatchId">
+              <div class="bg-light p-3 border-bottom text-center"><div class="row align-items-center justify-content-center"><div class="col-4"><h4 id="modalTeam1" class="fw-bold mb-0 text-primary"></h4></div><div class="col-3 d-flex justify-content-center gap-2"><input type="number" id="modalScore1" class="form-control text-center fw-bold border-primary" style="width: 70px; font-size: 24px;" placeholder="0"><span class="fs-2 fw-bold text-muted">-</span><input type="number" id="modalScore2" class="form-control text-center fw-bold border-primary" style="width: 70px; font-size: 24px;" placeholder="0"></div><div class="col-4"><h4 id="modalTeam2" class="fw-bold mb-0 text-primary"></h4></div></div></div>
+              <ul class="nav nav-tabs nav-fill" role="tablist"><li class="nav-item"><button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#tab-lineup">📋 Đội Hình & Sự Kiện</button></li><li class="nav-item"><button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tab-events">⏱️ Diễn Biến (Nhập liệu)</button></li></ul>
+              <div class="tab-content p-3">
+                  <div class="tab-pane fade show active" id="tab-lineup">
+                      <div class="row">
+                          <div class="col-md-6 border-end">
+                              <h6 class="text-center fw-bold text-secondary mb-2" id="lblTeam1">Đội 1</h6>
+                              <div class="soccer-field" id="field1"></div>
+                              <h6 class="mt-3 small fw-bold text-muted">Dự bị (Kéo thả vào sân):</h6>
+                              <div id="bench1" class="bench-container"></div>
+                          </div>
+                          <div class="col-md-6">
+                              <h6 class="text-center fw-bold text-secondary mb-2" id="lblTeam2">Đội 2</h6>
+                              <div class="soccer-field" id="field2"></div>
+                              <h6 class="mt-3 small fw-bold text-muted">Dự bị (Kéo thả vào sân):</h6>
+                              <div id="bench2" class="bench-container"></div>
+                          </div>
+                      </div>
+                      <div class="alert alert-info mt-2 text-center small mb-0">Kéo cầu thủ từ <b>Dự bị</b> thả vào <b>Vị trí trên sân</b>. Click vào cầu thủ trên sân để đá về dự bị.</div>
+                  </div>
+                  <div class="tab-pane fade" id="tab-events">
+                      <div class="row">
+                          <div class="col-md-4 border-end">
+                              <h6 class="fw-bold">Thêm sự kiện mới</h6>
+                              <div class="mb-2"><label class="small">Đội bóng</label><select id="evtTeam" class="form-select form-select-sm"></select></div>
+                              <div class="mb-2"><label class="small">Phút</label><input type="number" id="evtMinute" class="form-control form-control-sm" placeholder="VD: 15"></div>
+                              <div class="mb-2"><label class="small">Cầu thủ</label><input type="text" id="evtPlayer" class="form-control form-control-sm" placeholder="VD: Ronaldo"></div>
+                              <div class="mb-3"><label class="small">Loại</label><select id="evtType" class="form-select form-select-sm"><option value="goal">⚽ Bàn thắng</option><option value="assist">👟 Kiến tạo</option><option value="yellow">🟨 Thẻ vàng</option><option value="red">🟥 Thẻ đỏ</option></select></div>
+                              <button class="btn btn-success btn-sm w-100 admin-only" onclick="addEvent()">+ Thêm sự kiện</button>
+                          </div>
+                          <div class="col-md-8">
+                              <h6 class="fw-bold">Danh sách diễn biến</h6>
+                              <div class="table-responsive"><table class="table table-sm table-bordered text-center"><thead class="table-light"><tr><th>Phút</th><th>Đội</th><th>Cầu thủ</th><th>Sự kiện</th><th>Xóa</th></tr></thead><tbody id="eventListBody"></tbody></table></div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <div class="modal-footer bg-light"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button><button type="button" class="btn btn-primary px-4 fw-bold shadow-sm admin-only" onclick="saveMatchScore()">Lưu Cập Nhật</button></div>
+          </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="playerConfigModal" tabindex="-1" style="z-index: 1060;"><div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content"><div class="modal-header bg-dark text-white py-2"><h6 class="modal-title">Chỉnh Cầu Thủ</h6><button type="button" class="btn-close btn-close-white btn-sm" onclick="$('#playerConfigModal').modal('hide')"></button></div><div class="modal-body text-center"><div class="mb-3 position-relative d-inline-block"><img id="pConfigPreview" src="" class="rounded-circle border border-3" width="100" height="100" style="object-fit: cover;"><button class="btn btn-sm btn-light position-absolute bottom-0 end-0 rounded-circle border" onclick="$('#pConfigUpload').click()"><i class="bi bi-camera-fill"></i> 📷</button></div><input type="file" id="pConfigUpload" accept="image/*" style="display: none;"><div class="mb-2"><input type="text" id="pConfigName" class="form-control form-control-sm text-center fw-bold"></div></div><div class="modal-footer py-1 justify-content-center"><button type="button" class="btn btn-primary btn-sm w-100" onclick="savePlayerConfig()">Lưu Xong</button></div></div></div></div>
+
+    <script>
+        var serverData = <%- JSON.stringify(tour.bracketData) %>;
+        var originalData = serverData || { teams: [], results: [] };
+        var serverFixtures = <%- JSON.stringify(tour.fixtures || []) %>; 
+        var serverTeams = <%- JSON.stringify(tour.teams || []) %>; 
+        var fieldType = "<%= tour.fieldType || 'Sân 7' %>"; 
+        var isAdmin = <%= user ? 'true' : 'false' %>; 
+        var isEditMode = false;
+
+        const formations = {
+            "Sân 5": [{top: '90%', left: '50%', role: 'GK'}, {top: '65%', left: '50%', role: 'CD'}, {top: '45%', left: '20%', role: 'LM'}, {top: '45%', left: '80%', role: 'RM'}, {top: '20%', left: '50%', role: 'FW'}],
+            "Sân 7": [{top: '92%', left: '50%', role: 'GK'}, {top: '75%', left: '30%', role: 'LB'}, {top: '75%', left: '70%', role: 'RB'}, {top: '50%', left: '50%', role: 'CM'}, {top: '40%', left: '20%', role: 'LM'}, {top: '40%', left: '80%', role: 'RM'}, {top: '15%', left: '50%', role: 'ST'}],
+            "Sân 11": [{top: '92%', left: '50%', role: 'GK'}, {top: '75%', left: '15%', role: 'LB'}, {top: '75%', left: '40%', role: 'CB'}, {top: '75%', left: '60%', role: 'CB'}, {top: '75%', left: '85%', role: 'RB'}, {top: '45%', left: '15%', role: 'LM'}, {top: '45%', left: '40%', role: 'CM'}, {top: '45%', left: '60%', role: 'CM'}, {top: '45%', left: '85%', role: 'RM'}, {top: '15%', left: '35%', role: 'ST'}, {top: '15%', left: '65%', role: 'ST'}]
+        };
+
+        let tempLineup1 = [], tempLineup2 = [], currentEvents = [], editingTarget = null;
+        let currentRosterTeam = null, currentRosterTeamId = null, currentRoster = [];
+        let dragSrcPlayer = null; // Biến lưu cầu thủ đang kéo
+
+        // --- CONFIG BIỂU ĐỒ (CHART.JS) ---
+    let pieChart = null, barChart = null;
+
+    function updateCharts() {
+        const teamName = document.getElementById('chartTeamSelect').value;
+        if(!teamName) return;
+
+        // 1. Tính toán dữ liệu từ serverFixtures
+        let wins = 0, draws = 0, losses = 0;
+        let goalsPerMatch = [];
+        let labelsMatch = [];
+        
+        serverFixtures.forEach((group) => {
+            group.matches.forEach((m) => {
+                // Chỉ tính trận đã có tỷ số
+                if (m.score1 !== null && m.score1 !== '') {
+                    const s1 = parseInt(m.score1);
+                    const s2 = parseInt(m.score2);
+                    let myGoals = 0;
+
+                    // Nếu là Đội 1
+                    if (m.team1 === teamName) {
+                        if (s1 > s2) wins++; else if (s1 == s2) draws++; else losses++;
+                        myGoals = s1;
+                        goalsPerMatch.push(myGoals);
+                        labelsMatch.push(m.date || `Trận ${goalsPerMatch.length}`);
+                    }
+                    // Nếu là Đội 2
+                    else if (m.team2 === teamName) {
+                        if (s2 > s1) wins++; else if (s2 == s1) draws++; else losses++;
+                        myGoals = s2;
+                        goalsPerMatch.push(myGoals);
+                        labelsMatch.push(m.date || `Trận ${goalsPerMatch.length}`);
+                    }
+                }
+            });
+        });
+
+        // 2. Vẽ Pie Chart (Tròn)
+        const ctxPie = document.getElementById('pieChart').getContext('2d');
+        if (pieChart) pieChart.destroy(); // Xóa biểu đồ cũ nếu có
+        pieChart = new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: ['Thắng', 'Hòa', 'Thua'],
+                datasets: [{
+                    data: [wins, draws, losses],
+                    backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                    hoverOffset: 4
+                }]
+            }
+        });
+
+        // 3. Vẽ Bar Chart (Cột)
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        if (barChart) barChart.destroy();
+        barChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: labelsMatch,
+                datasets: [{
+                    label: 'Số bàn thắng ghi được',
+                    data: goalsPerMatch,
+                    backgroundColor: '#0d6efd',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+        });
+    }
+
+        function toggleAdminMode() {
+            if (!isAdmin) return;
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('toggleEdit');
+            if (isEditMode) {
+                btn.innerHTML = '<i class="bi bi-check-circle"></i> Đang Admin'; btn.className = 'btn btn-sm btn-danger me-2 fw-bold'; $('.admin-only').removeClass('d-none'); $('#scoreModal').addClass('admin-mode'); renderBracket(true); 
+            } else {
+                btn.innerHTML = '<i class="bi bi-gear"></i> Admin'; btn.className = 'btn btn-sm btn-outline-primary me-2 fw-bold'; $('.admin-only').addClass('d-none'); $('#scoreModal').removeClass('admin-mode'); renderBracket(false); 
+            }
+        }
+
+        $(function() {
+            var container = $('#bracket-container');
+            var currentData = JSON.parse(JSON.stringify(originalData)); 
+            window.renderBracket = function(enabledEdit) { 
+                container.empty(); 
+                var dataForRender = JSON.parse(JSON.stringify(currentData)); 
+                if (enabledEdit) {
+                    container.bracket({ init: dataForRender, save: function(data){ currentData = data; $.ajax({ url: '/tournament/<%= tour.id %>/save-bracket', type: 'POST', contentType: 'application/json', data: JSON.stringify({ bracketData: data }) }); }, disableToolbar: true, teamWidth: 180, scoreWidth: 40, matchMargin: 60, roundMargin: 50 });
+                } else {
+                    container.bracket({ init: dataForRender, teamWidth: 180, scoreWidth: 40, matchMargin: 60, roundMargin: 50 });
+                }
+            }
+            renderBracket(false);
+            $('button[data-bs-toggle="pill"]').on('shown.bs.tab', function (e) { if (e.target.id === 'bracket-tab') renderBracket(isEditMode); });
+            $('#pConfigUpload').change(function() { if (this.files[0]) { let r = new FileReader(); r.onload = e => $('#pConfigPreview').attr('src', e.target.result); r.readAsDataURL(this.files[0]); } });
+        });
+
+        var scoreModal, editTeamModal, rosterModal, selectPlayerModal, playerConfigModal;
+        document.addEventListener('DOMContentLoaded', function() {
+            scoreModal = new bootstrap.Modal(document.getElementById('scoreModal'));
+            editTeamModal = new bootstrap.Modal(document.getElementById('editTeamModal'));
+            rosterModal = new bootstrap.Modal(document.getElementById('rosterModal'));
+            selectPlayerModal = new bootstrap.Modal(document.getElementById('selectPlayerModal'));
+            playerConfigModal = new bootstrap.Modal(document.getElementById('playerConfigModal'));
+        });
+
+        // ROSTER
+        function openRosterModal(teamId, teamName) { currentRosterTeam = teamName; currentRosterTeamId = teamId || null; let team = null; if (teamId) team = serverTeams.find(t => t.id === teamId); if (!team && teamName) team = serverTeams.find(t => t.name === teamName); if (team && team.players && typeof team.players[0] === 'object') { currentRoster = team.players; } else if (team && team.players) { currentRoster = team.players.map(n => ({ name: n, avatar: 'default.png' })); } else { currentRoster = []; } renderRosterList(); $('#rosterTeamName').text(teamName); $('#rosterLimitMsg').text(`Giới hạn: ${fieldType === "Sân 5" ? 10 : 14} cầu thủ`); rosterModal.show(); }
+        function renderRosterList() { let html = ''; currentRoster.forEach((p, idx) => { let name = p.name || p; let avatar = p.avatar || 'default1.png'; html += `<li class="list-group-item d-flex justify-content-between align-items-center"><div class="d-flex align-items-center"><span class="fw-bold me-2">${idx + 1}.</span><img src="/images/${avatar}" class="rounded-circle border me-2" width="30" height="30" style="object-fit:cover;"><span>${name}</span></div><button class="btn btn-danger btn-sm py-0" onclick="removePlayerFromRoster(${idx})">&times;</button></li>`; }); $('#rosterList').html(html); }
+        function addPlayerToRoster() { let name = $('#newPlayerName').val().trim(); let file = $('#newPlayerFile')[0].files[0]; if (!name) return; let limit = (fieldType === "Sân 5") ? 10 : 14; if (currentRoster.length >= limit) { alert(`Đã đạt giới hạn!`); return; } if (file) { let formData = new FormData(); formData.append('image', file); $.ajax({ url: '/api/upload-image', type: 'POST', data: formData, processData: false, contentType: false, success: function(res) { if(res.status === 'success') { currentRoster.push({ name: name, avatar: res.filename }); finishAddPlayer(); } } }); } else { currentRoster.push({ name: name, avatar: 'default1.png' }); finishAddPlayer(); } }
+        function finishAddPlayer() { $('#newPlayerName').val(''); $('#newPlayerFile').val(''); renderRosterList(); }
+        function removePlayerFromRoster(idx) { currentRoster.splice(idx, 1); renderRosterList(); }
+        function saveRosterToServer() { const btn = document.querySelector('#rosterModal .btn-primary'); const oldText = btn.innerText; btn.innerText = "Đang lưu..."; btn.disabled = true; $.ajax({ url: '/tournament/<%= tour.id %>/save-roster', type: 'POST', contentType: 'application/json', data: JSON.stringify({ teamId: currentRosterTeamId, teamName: currentRosterTeam, players: currentRoster }), success: function(res) { rosterModal.hide(); if(res.teamId && !currentRosterTeamId) currentRosterTeamId = res.teamId; const countElById = document.querySelector('[data-team-id="' + currentRosterTeamId + '"]'); const countElByName = document.getElementById('count-' + currentRosterTeam); const countEl = countElById || countElByName; if(countEl) countEl.innerText = currentRoster.length + " thành viên"; let teamObj = serverTeams.find(t => t.id === currentRosterTeamId || t.name === currentRosterTeam); if(!teamObj && res.teamId) { teamObj = { id: res.teamId, name: currentRosterTeam, logo: 'default.png', players: [] }; serverTeams.push(teamObj); } if(teamObj) teamObj.players = currentRoster; btn.innerText = oldText; btn.disabled = false; }, error: function(xhr) { alert((xhr.responseText && xhr.responseText.length < 200 ? xhr.responseText : 'Lỗi lưu danh sách!')); btn.innerText = oldText; btn.disabled = false; } }); }
+        
+        // EDIT TEAM
+        function openEditTeamModal(n, l) { $('#editTeamOldName').val(n); $('#editTeamNewName').val(n); $('#editTeamPreview').attr('src', l); editTeamModal.show(); }
+        function submitEditTeamForm() { const form = document.getElementById('editTeamForm'); const formData = new FormData(form); $.ajax({ url: '/tournament/<%= tour.id %>/edit-team', type: 'POST', data: formData, processData: false, contentType: false, success: function() { const oldName = formData.get('oldName'); const newName = formData.get('newName'); const imgEl = document.getElementById('logo-' + oldName); const nameEl = document.getElementById('name-' + oldName); if(nameEl) { nameEl.innerText = newName; nameEl.id = 'name-' + newName; } const fileIn = document.getElementById('editTeamFile'); if (fileIn.files[0]) { let r = new FileReader(); r.onload = e => { if(imgEl) imgEl.src = e.target.result; }; r.readAsDataURL(fileIn.files[0]); } if(imgEl) imgEl.id = 'logo-' + newName; document.getElementById('count-' + oldName).id = 'count-' + newName; $(`#btn-edit-${oldName}`).attr('onclick', `openEditTeamModal('${newName}', '${imgEl.src}')`).attr('id', `btn-edit-${newName}`); const teamObj = serverTeams.find(t => t.name === oldName); $(`#btn-roster-${oldName}`).attr('onclick', `openRosterModal('${teamObj ? teamObj.id : ''}', '${newName}')`).attr('id', `btn-roster-${newName}`); if(teamObj) teamObj.name = newName; editTeamModal.hide(); }, error: function() { alert("Lỗi cập nhật!"); } }); }
+
+        // --- MATCH & DRAG DROP LOGIC ---
+        
+        // 1. DRAG START
+        window.dragPlayerStart = function(ev, name, avatar) {
+            if (!isEditMode) { ev.preventDefault(); return; }
+            dragSrcPlayer = { name: name, avatar: avatar };
+            ev.dataTransfer.effectAllowed = 'copy';
+        }
+
+        // 2. ALLOW DROP
+        window.allowDrop = function(ev) {
+            ev.preventDefault();
+            ev.dataTransfer.dropEffect = 'copy';
+        }
+
+        // 3. DROP
+        window.dropPlayer = function(ev, teamNum, index) {
+            ev.preventDefault();
+            if (!dragSrcPlayer) return;
+            
+            let lineup = (teamNum === 1) ? tempLineup1 : tempLineup2;
+            lineup[index].name = dragSrcPlayer.name;
+            lineup[index].avatar = dragSrcPlayer.avatar;
+            dragSrcPlayer = null;
+            renderAll(teamNum);
+        }
+
+        // 4. REMOVE
+        window.removePlayerFromField = function(teamNum, index) {
+            if (!isEditMode) return;
+            let lineup = (teamNum === 1) ? tempLineup1 : tempLineup2;
+            lineup[index].name = 'Chọn cầu thủ';
+            lineup[index].avatar = 'default.png';
+            renderAll(teamNum);
+        }
+
+        // OPEN MATCH
+        function openModalById(id) {
+            // Cho phép mở Modal để xem kể cả khi không phải Admin
+            // if (!isEditMode) { ... } -> Bỏ dòng này
+
+            let match = null; 
+            // Tìm trận đấu trong biến toàn cục
+            serverFixtures.forEach(group => { 
+                let found = group.matches.find(m => m.id === id); 
+                if(found) match = found; 
+            });
+
+            if(!match) { alert("Lỗi dữ liệu!"); return; }
+
+            // Load thông tin cơ bản
+            $('#modalMatchId').val(match.id); 
+            $('#modalTeam1').text(match.team1); $('#lblTeam1').text(match.team1);
+            $('#modalTeam2').text(match.team2); $('#lblTeam2').text(match.team2);
+            $('#modalScore1').val(match.score1 !== null ? match.score1 : '');
+            $('#modalScore2').val(match.score2 !== null ? match.score2 : '');
+            $('#evtTeam').empty().append(`<option value="1">${match.team1}</option><option value="2">${match.team2}</option>`);
+
+            // --- QUAN TRỌNG: LOGIC LOAD ĐỘI HÌNH ĐÃ LƯU ---
+            let defaultFormation = formations[fieldType] || formations["Sân 7"];
+            
+            // Hàm kiểm tra: Nếu lineup đã lưu có dữ liệu -> Dùng nó. Nếu không -> Tạo mới từ sơ đồ mặc định.
+            const loadLineup = (savedLineup) => {
+                if (savedLineup && savedLineup.length > 0) {
+                    return JSON.parse(JSON.stringify(savedLineup)); // Copy deep để không bị tham chiếu
+                } else {
+                    // Tạo mới: Map vị trí từ sơ đồ chiến thuật
+                    return defaultFormation.map(pos => ({ ...pos, name: 'Chọn cầu thủ', avatar: 'default1.png' }));
+                }
+            };
+
+            // Nạp dữ liệu vào biến toàn cục
+            tempLineup1 = loadLineup(match.lineup1);
+            tempLineup2 = loadLineup(match.lineup2);
+            currentEvents = match.events ? JSON.parse(JSON.stringify(match.events)) : []; 
+            
+            // Vẽ lại giao diện
+            renderAll(1); 
+            renderAll(2);
+            renderEventsList();
+            
+            // Xử lý giao diện Admin/User
+            if(!isEditMode) { 
+                $('.admin-only').addClass('d-none'); 
+                $('button[data-bs-target="#tab-events"]').parent().addClass('d-none'); 
+                $('#modalScore1, #modalScore2').prop('readonly', true); 
+            } else { 
+                $('.admin-only').removeClass('d-none'); 
+                $('button[data-bs-target="#tab-events"]').parent().removeClass('d-none'); 
+                $('#modalScore1, #modalScore2').prop('readonly', false); 
+            }
+            
+            scoreModal.show();
+        }
+
+        function renderAll(t) { renderField(t); renderBench(t); }
+
+        function renderField(t) {
+            const fid = (t === 1) ? '#field1' : '#field2'; 
+            const lineup = (t === 1) ? tempLineup1 : tempLineup2;
+            $(fid).empty(); $(fid).append('<div class="center-circle"></div><div class="half-line"></div>');
+
+            lineup.forEach((p, i) => {
+                let badges = ''; 
+                currentEvents.forEach(e => { if (parseInt(e.team) === t && e.player === p.name) { if (e.type === 'goal') badges += `<div class="event-badge badge-goal">⚽</div>`; if (e.type === 'assist') badges += `<div class="event-badge badge-assist">👟</div>`; if (e.type === 'yellow') badges += `<div class="event-badge badge-card" style="background:#ffc107;"></div>`; if (e.type === 'red') badges += `<div class="event-badge badge-card" style="background:#dc3545;"></div>`; } });
+                
+                let html = `
+                    <div class="player-node" style="top: ${p.top}; left: ${p.left}" 
+                         ondragover="allowDrop(event)" 
+                         ondrop="dropPlayer(event, ${t}, ${i})"
+                         onclick="removePlayerFromField(${t}, ${i})">
+                        <img src="/images/${p.avatar || 'default.png'}" class="player-avatar">
+                        ${badges}
+                        <div class="player-name">${p.name}</div>
+                        <div class="player-role small text-white-50" style="font-size: 8px;">${p.role}</div>
+                        ${isEditMode && p.name !== 'Chọn cầu thủ' ? '<div class="remove-player-btn" title="Đá về dự bị">&times;</div>' : ''}
+                    </div>`; 
+                $(fid).append(html);
+            });
+        }
+
+        function renderBench(t) {
+            const bid = (t === 1) ? '#bench1' : '#bench2';
+            $(bid).empty();
+            const teamName = (t === 1) ? $('#modalTeam1').text() : $('#modalTeam2').text();
+            const teamObj = serverTeams.find(tm => tm.name === teamName);
+            let roster = [];
+            if (teamObj && teamObj.players && teamObj.players.length > 0) {
+                if (typeof teamObj.players[0] === 'string') { roster = teamObj.players.map(name => ({ name: name, avatar: 'default.png' })); } 
+                else { roster = teamObj.players; }
+            }
+            const lineup = (t === 1) ? tempLineup1 : tempLineup2;
+            const benchPlayers = roster.filter(p => { let pName = p.name || p; return !lineup.some(lp => lp.name === pName); });
+
+            if (benchPlayers.length === 0) { $(bid).html('<span class="text-muted small fst-italic">Hết cầu thủ dự bị (hoặc chưa có danh sách)</span>'); } 
+            else {
+                benchPlayers.forEach(p => {
+                    let pName = p.name || p; let pAvatar = p.avatar || 'default.png';
+                    let html = `<div class="bench-player" draggable="true" ondragstart="dragPlayerStart(event, '${pName}', '${pAvatar}')"><img src="/images/${pAvatar}" class="bench-avatar"><span class="bench-name">${pName}</span></div>`;
+                    $(bid).append(html);
+                });
+            }
+        }
+
+        // --- AUTO UPDATE SCORE (Logic Mới) ---
+
+        function updateScoreFromEvents() {
+            // Reset về 0 trước khi đếm lại
+            let s1 = 0;
+            let s2 = 0;
+            
+            currentEvents.forEach(e => {
+                if (e.type === 'goal') {
+                    if (e.team == 1) s1++;
+                    else s2++;
+                }
+            });
+
+            // Cập nhật vào ô input tỷ số
+            $('#modalScore1').val(s1);
+            $('#modalScore2').val(s2);
+        }
+
+        function addEvent() {
+            let team = $('#evtTeam').val();
+            let min = $('#evtMinute').val();
+            let player = $('#evtPlayer').val();
+            let type = $('#evtType').val();
+            
+            if(!player || !min) { alert("Thiếu thông tin!"); return; }
+            
+            // Thêm sự kiện
+            currentEvents.push({ team: team, minute: min, player: player, type: type });
+            currentEvents.sort((a,b) => parseInt(a.minute) - parseInt(b.minute));
+            
+            // Cập nhật giao diện
+            renderEventsList(); 
+            renderField(1, tempLineup1); 
+            renderField(2, tempLineup2); 
+            
+            // *** QUAN TRỌNG: Tự động cập nhật tỷ số nếu là bàn thắng ***
+            if (type === 'goal') {
+                updateScoreFromEvents();
+            }
+
+            $('#evtMinute').val(''); $('#evtPlayer').val('');
+        }
+
+        function deleteEvent(index) {
+            if(confirm("Xóa sự kiện này?")) {
+                // Kiểm tra xem sự kiện bị xóa có phải là bàn thắng không
+                let isGoal = currentEvents[index].type === 'goal';
+                
+                currentEvents.splice(index, 1);
+                
+                renderEventsList(); 
+                renderField(1, tempLineup1); 
+                renderField(2, tempLineup2);
+
+                // *** QUAN TRỌNG: Tự động giảm tỷ số nếu xóa bàn thắng ***
+                if (isGoal) {
+                    updateScoreFromEvents();
+                }
+            }
+        }
+        function renderEventsList() { let html = ''; const icons = { goal: '⚽ Bàn thắng', assist: '👟 Kiến tạo', yellow: '🟨 Thẻ vàng', red: '🟥 Thẻ đỏ' }; if(currentEvents.length === 0) { $('#eventListBody').html('<tr><td colspan="5" class="text-muted">Chưa có diễn biến nào</td></tr>'); return; } currentEvents.forEach((e, idx) => { let teamName = (e.team == 1) ? $('#modalTeam1').text() : $('#modalTeam2').text(); html += `<tr><td>${e.minute}'</td><td><span class="badge bg-secondary">${teamName}</span></td><td class="fw-bold">${e.player}</td><td>${icons[e.type]}</td><td><button class="btn btn-outline-danger btn-sm py-0" onclick="deleteEvent(${idx})">&times;</button></td></tr>`; }); $('#eventListBody').html(html); }
+        
+        function saveMatchScore() { 
+            const btn = document.querySelector('#scoreModal .btn-primary'); btn.innerText = "Đang lưu..."; btn.disabled = true; 
+            
+            // Dữ liệu gửi đi
+            const payload = { 
+                matchId: $('#modalMatchId').val(), 
+                score1: $('#modalScore1').val(), 
+                score2: $('#modalScore2').val(), 
+                lineup1: tempLineup1, 
+                lineup2: tempLineup2, 
+                events: currentEvents 
+            };
+
+            $.ajax({ 
+                url: '/tournament/<%= tour.id %>/update-match-score', 
+                type: 'POST', 
+                contentType: 'application/json', 
+                data: JSON.stringify(payload), 
+                success: () => { 
+                    // --- CẬP NHẬT DỮ LIỆU CỤC BỘ (CLIENT-SIDE) ĐỂ KHÔNG CẦN F5 ---
+                    serverFixtures.forEach(group => {
+                        let m = group.matches.find(x => x.id === payload.matchId);
+                        if(m) {
+                            m.score1 = payload.score1;
+                            m.score2 = payload.score2;
+                            m.lineup1 = payload.lineup1; // Lưu lại lineup vào biến tạm
+                            m.lineup2 = payload.lineup2;
+                            m.events = payload.events;
+                        }
+                    });
+
+                    // Update UI bên ngoài
+                    const mid = payload.matchId; 
+                    if(payload.score1 !== '' && payload.score2 !== '') { 
+                        $(`#display-s1-${mid}`).text(payload.score1); 
+                        $(`#display-s2-${mid}`).text(payload.score2); 
+                        $(`#display-vs-${mid}`).addClass('d-none'); 
+                        $(`#score-container-${mid}`).removeClass('d-none'); 
+                    }
+                    
+                    let g1=[], g2=[]; 
+                    payload.events.forEach(e=>{ if(e.type==='goal'){ if(e.team==1) g1.push(`⚽ ${e.player} ${e.minute}'`); else g2.push(`⚽ ${e.player} ${e.minute}'`); } }); 
+                    $(`#goal-list-1-${mid}`).html(g1.join('<br>')); 
+                    $(`#goal-list-2-${mid}`).html(g2.join('<br>')); 
+                    
+                    scoreModal.hide(); 
+                    btn.innerText = "Lưu Cập Nhật"; btn.disabled = false; 
+                }, 
+                error: () => { alert("Lỗi!"); btn.disabled = false; } 
+            }); 
+        }
+        
+        function endGroupStage() { if(!confirm("Kết thúc vòng bảng?")) return; $.ajax({ url: '/tournament/<%= tour.id %>/end-group-stage', type: 'POST', success: r => { alert(r.message); location.reload(); }}); }
+    </script>
+<% } else { %>
+    <div class="container mt-5 text-center"><h3>🚫 Không tìm thấy!</h3><a href="/" class="btn btn-primary">Về trang chủ</a></div>
+<% } %>
+<%- include('partials/footer') %>

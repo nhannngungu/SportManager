@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportManager - Quản Lý Giải Đấu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- CSS GỐC --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; transition: background-color 0.3s, color 0.3s; }
+        .navbar-brand { font-weight: 800; letter-spacing: 1px; font-size: 1.5rem; }
+        
+        /* --- DARK MODE STYLES (GHI ĐÈ) --- */
+        body.dark-mode {
+            background-color: #121212 !important;
+            color: #e0e0e0 !important;
+        }
+        
+        /* Chỉnh màu các thành phần khi ở Dark Mode */
+        body.dark-mode .bg-white, 
+        body.dark-mode .card,
+        body.dark-mode .list-group-item {
+            background-color: #1e1e1e !important;
+            color: #e0e0e0 !important;
+            border-color: #333 !important;
+        }
+
+        body.dark-mode .bg-light {
+            background-color: #2c2c2c !important;
+            color: #e0e0e0 !important;
+        }
+
+        body.dark-mode .text-dark,
+        body.dark-mode .text-secondary,
+        body.dark-mode .text-muted {
+            color: #b0b0b0 !important;
+        }
+
+        body.dark-mode .table-light,
+        body.dark-mode .table-light th,
+        body.dark-mode .table-light td {
+            background-color: #2c2c2c !important;
+            color: #e0e0e0 !important;
+            border-color: #444 !important;
+        }
+        
+        body.dark-mode .modal-content {
+            background-color: #1e1e1e;
+            border: 1px solid #444;
+        }
+        
+        body.dark-mode .form-control, 
+        body.dark-mode .form-select {
+            background-color: #2c2c2c;
+            border-color: #444;
+            color: #fff;
+        }
+        
+        body.dark-mode .card-header.bg-white {
+            background-color: #1e1e1e !important;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Bracket trong Darkmode */
+        body.dark-mode #bracket-container {
+            background-color: #1e1e1e !important;
+            border-color: #333 !important;
+        }
+        body.dark-mode div.jQBracket .team {
+            background-color: #333 !important;
+            color: #fff !important;
+            border-color: #555 !important;
+        }
+        body.dark-mode div.jQBracket .score {
+            background-color: #444 !important;
+            color: #fff !important;
+            border-color: #555 !important;
+        }
+        body.dark-mode div.jQBracket .connector {
+            border-color: #555 !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-trophy-fill me-2"></i>SportManager</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item me-3">
+                        <button class="btn btn-outline-light rounded-circle" id="darkModeToggle" title="Chế độ tối">
+                            <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
+                        </button>
+                    </li>
+
+                    <% if (typeof user !== 'undefined' && user) { %>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-1"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow">
+                                <li><a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                    <% } else { %>
+                        <li class="nav-item">
+                            <a href="/login" class="btn btn-light text-primary fw-bold btn-sm px-3">Đăng nhập</a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container" style="min-height: 80vh;">
+
+    <script>
+        const toggleBtn = document.getElementById('darkModeToggle');
+        const icon = document.getElementById('darkModeIcon');
+        const body = document.body;
+
+        // 1. Kiểm tra localStorage xem trước đó user có bật Dark Mode không
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            enableDarkMode();
+        }
+
+        // 2. Sự kiện click nút
+        toggleBtn.addEventListener('click', () => {
+            if (body.classList.contains('dark-mode')) {
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            icon.classList.remove('bi-moon-stars-fill');
+            icon.classList.add('bi-sun-fill'); // Đổi icon thành mặt trời
+            localStorage.setItem('darkMode', 'enabled'); // Lưu vào bộ nhớ
+        }
+
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            icon.classList.remove('bi-sun-fill');
+            icon.classList.add('bi-moon-stars-fill'); // Đổi lại mặt trăng
+            localStorage.setItem('darkMode', 'disabled');
+        }
+    </script>
